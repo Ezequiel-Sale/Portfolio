@@ -50,7 +50,10 @@ const Contact = () => {
       await emailjs.sendForm(EMAILJS_SERVICE, EMAILJS_TEMPLATE, form.current, EMAILJS_PUBLIC_KEY);
       setStatus("sent");
       setValues(empty);
-    } catch {
+    } catch (err) {
+      // EmailJS devuelve { status, text } con el motivo (por ejemplo, un servicio de Gmail desconectado).
+      const { status: code, text } = (err ?? {}) as { status?: number; text?: string };
+      console.error(`EmailJS ${code ?? ""}: ${text ?? err}`);
       setStatus("error");
     }
   };

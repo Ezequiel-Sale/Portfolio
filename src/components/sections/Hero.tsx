@@ -54,7 +54,7 @@ const Hero = () => {
         <div className="relative mx-auto w-full max-w-[400px] flex-[1_1_300px]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] border border-line bg-surface">
             <Image
-              src="/eze.png"
+              src="/eze-retrato.webp"
               alt="Retrato de Ezequiel Sale"
               fill
               priority
