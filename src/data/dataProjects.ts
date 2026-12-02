@@ -3,6 +3,21 @@ export interface ProjectLink {
   href: string;
 }
 
+/** Tamaño real (ancho, alto) de cada imagen de /public/assets/work, para respetar su proporción. */
+export const imageSizes: Record<string, [number, number]> = {
+  "/assets/work/thumb1.gif": [562, 248],
+  "/assets/work/thumb2.gif": [648, 286],
+  "/assets/work/thumb3.gif": [574, 254],
+  "/assets/work/thumb4.gif": [964, 412],
+  "/assets/work/thumb5.gif": [432, 194],
+  "/assets/work/thumb6.png": [1919, 920],
+  "/assets/work/thumb7.png": [1892, 906],
+  "/assets/work/vortex-dashboard.png": [1912, 902],
+  "/assets/work/vortex-tienda.webp": [1901, 904],
+};
+
+export const sizeOf = (src: string): [number, number] => imageSizes[src] ?? [1600, 800];
+
 export interface Project {
   slug: string;
   title: string;

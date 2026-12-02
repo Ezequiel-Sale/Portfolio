@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { isGif } from "@/components/ProjectCard";
-import { projects } from "@/data/dataProjects";
+import Gallery from "@/components/Gallery";
+import Metrics from "@/components/Metrics";
+import { projects, sizeOf } from "@/data/dataProjects";
 
 type Params = { params: { slug: string } };
 
@@ -64,23 +64,12 @@ export default function ProjectPage({ params }: Params) {
         </div>
       </header>
 
-      <div className="flex flex-col gap-6">
-        {gallery.map((img) => (
-          <figure key={img.src} className="flex flex-col gap-3">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-[20px] border border-line bg-surface">
-              <Image
-                src={img.src}
-                alt={img.alt}
-                fill
-                sizes="(max-width: 1248px) 100vw, 1200px"
-                unoptimized={isGif(img.src)}
-                className="object-cover object-left-top"
-              />
-            </div>
-            {project.gallery && <figcaption className="text-sm text-subtle">{img.alt}</figcaption>}
-          </figure>
-        ))}
-      </div>
+      <Gallery
+        slides={gallery.map((img) => {
+          const [width, height] = sizeOf(img.src);
+          return { ...img, width, height };
+        })}
+      />
 
       <div className="flex flex-wrap gap-12">
         <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
@@ -95,16 +84,7 @@ export default function ProjectPage({ params }: Params) {
           </ul>
         </section>
         <aside className="flex flex-[1_1_300px] flex-col gap-8">
-          {project.metrics && (
-            <dl className="grid grid-cols-3 gap-3 rounded-2xl border border-line p-6">
-              {project.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col-reverse gap-0.5">
-                  <dt className="text-[13px] leading-snug text-subtle">{m.label}</dt>
-                  <dd className="font-display text-2xl font-semibold">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          {project.metrics && <Metrics metrics={project.metrics} variant="list" />}
           <div className="flex flex-col gap-4">
             <h2 className="font-display text-lg font-semibold">Tecnologías</h2>
             <ul className="flex flex-wrap gap-2">

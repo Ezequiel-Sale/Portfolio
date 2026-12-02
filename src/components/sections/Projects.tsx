@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import ProjectCard from "@/components/ProjectCard";
 import Reveal from "@/components/Reveal";
-import { featuredProject, homeProjects } from "@/data/dataProjects";
+import Metrics from "@/components/Metrics";
+import { featuredProject, homeProjects, sizeOf } from "@/data/dataProjects";
 
 const Projects = () => {
   const p = featuredProject;
@@ -27,10 +28,17 @@ const Projects = () => {
       <article className="flex flex-wrap overflow-hidden rounded-[20px] border border-line bg-card">
         <Link
           href={`/work/${p.slug}`}
-          className="relative aspect-[16/10] min-w-0 flex-[3_1_520px] bg-surface"
+          className="flex min-w-0 flex-[3_1_520px] items-center justify-center bg-surface p-5 md:p-8"
           aria-label={`Ver detalle de ${p.title}`}
         >
-          <Image src={p.image} alt={p.imageAlt} fill sizes="(max-width: 960px) 100vw, 720px" className="object-cover" />
+          <Image
+            src={p.image}
+            alt={p.imageAlt}
+            width={sizeOf(p.image)[0]}
+            height={sizeOf(p.image)[1]}
+            sizes="(max-width: 960px) 100vw, 720px"
+            className="h-auto w-full rounded-lg border border-line shadow-2xl shadow-black/40"
+          />
         </Link>
         <div className="flex min-w-0 flex-[2_1_380px] flex-col justify-center gap-5 p-8 md:p-10">
           <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs text-subtle">
@@ -47,16 +55,7 @@ const Projects = () => {
             </Link>
           </h3>
           <p className="text-muted">{p.summary}</p>
-          {p.metrics && (
-            <dl className="grid grid-cols-3 gap-3 border-y border-line py-4">
-              {p.metrics.map((m) => (
-                <div key={m.label} className="flex flex-col-reverse gap-0.5">
-                  <dt className="text-[13px] leading-snug text-subtle">{m.label}</dt>
-                  <dd className="font-display text-xl font-semibold leading-tight md:text-2xl">{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+          {p.metrics && <Metrics metrics={p.metrics} />}
           <ul className="flex flex-wrap gap-2" aria-label="Tecnologías">
             {p.stack.map((t) => (
               <li key={t} className="tag">

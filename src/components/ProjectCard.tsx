@@ -10,7 +10,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
     <article className="group flex w-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-line-strong">
       <Link
         href={`/work/${project.slug}`}
-        className="relative block aspect-[16/10] overflow-hidden bg-surface"
+        className="relative block aspect-[2/1] overflow-hidden bg-surface"
         aria-label={`Ver detalle de ${project.title}`}
       >
         <Image
@@ -19,7 +19,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
           fill
           sizes="(max-width: 768px) 100vw, 400px"
           unoptimized={isGif(project.image)}
-          className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
+          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
         />
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-7">
