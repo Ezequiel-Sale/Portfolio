@@ -3,22 +3,49 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
-    @apply font-primary bg-primary text-white leading-loose;
+    @apply bg-primary font-sans text-base leading-relaxed text-ink antialiased;
   }
-  .h1 {
-    @apply text-[44px] xl:text-[74px] leading-[1.1] font-semibold;
+  section[id] {
+    scroll-margin-top: 88px;
   }
-  .h2 {
-    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
+  ::selection {
+    @apply bg-accent text-accent-ink;
   }
-  .h3 {
-    @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold;
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-accent;
   }
-  .text-outline {
-    -webkit-text-stroke: 1px #ffffff;
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-[13px] text-accent;
   }
-  .text-outline-hover {
-    -webkit-text-stroke: 1px #00ff99;
+  .section-title {
+    @apply font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] md:text-[44px];
+  }
+  .btn-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg bg-accent px-[22px] py-3 text-[15px] font-semibold text-accent-ink transition-colors hover:bg-accent-hover;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-line-strong px-[22px] py-3 text-[15px] font-medium text-ink transition-colors hover:border-subtle;
+  }
+  .tag {
+    @apply rounded-md bg-chip px-2.5 py-1 font-mono text-xs text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

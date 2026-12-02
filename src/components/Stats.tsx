@@ -1,80 +1,66 @@
 "use client";
-import { skills } from "@/data/dataSkills";
-import { projects } from "@/data/dataProjects";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CountUp from "react-countup";
+import { useReducedMotion } from "framer-motion";
 
-const date = new Date("2021-01-01T00:00:00Z"); // Fecha de inicio de la experiencia
-const currentDate = new Date();
-let yearsOfExperience = currentDate.getFullYear() - date.getFullYear();
-if (currentDate.getMonth() < date.getMonth() || (currentDate.getMonth() === date.getMonth() && currentDate.getDate() < date.getDate())) {
-  yearsOfExperience--;
-}
-
-
-const initialStats = [
-  {
-    num: Number(yearsOfExperience),
-    text: "Año de experiencia programando",
-  },
-  {
-    num: projects.length,
-    text: "Proyectos completos",
-  },
-  {
-    num: skills.items.length,
-    text: "Tecnologías",
-  },
-  {
-    num: 496,
-    text: "Commits realizados",
-  },
-];
+// Valor de respaldo si la API de GitHub no responde (total al 02/12/2026).
+const FALLBACK_COMMITS = 499;
 
 const Stats = () => {
-  const [stats, setStats] = useState(initialStats);
+  const [commits, setCommits] = useState(FALLBACK_COMMITS);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
-    const fetchCommits = async () => {
-      try {
-        const response = await fetch('/api/commits');
-        if (!response.ok) {
-          throw new Error('Error fetching commits stats page');
-        }
-        const data = await response.json();
-        setStats((prevStats) =>
-          prevStats.map((stat) =>
-            stat.text === "Commits realizados" ? { ...stat, num: data.length } : stat
-          )
-        );
-      } catch (error) {
-        console.error(error);
-      }
-    };
-
-    fetchCommits();
-
-    const interval = setInterval(fetchCommits, 6000000); // Actualizar cada minuto
-
-    return () => clearInterval(interval); // Limpiar intervalo al desmontar el componente
+    const controller = new AbortController();
+    fetch("/api/commits", { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+      .then((data: { total?: number }) => {
+        if (typeof data.total === "number" && data.total > 0) setCommits(data.total);
+      })
+      .catch(() => {
+        /* se mantiene el valor de respaldo */
+      });
+    return () => controller.abort();
   }, []);
 
+  const yearsOfExperience = new Date().getFullYear() - 2021;
+
+  const stats = [
+    { end: yearsOfExperience, label: "años programando" },
+    { end: 5000, label: "usuarios en producción" },
+    { end: 20, label: "tecnologías" },
+    { end: commits, label: "commits en GitHub" },
+  ];
+
   return (
-    <section className="pt-4 pb-12 xl:pt-0 xl:pb-4">
-      <div className="container mx-auto">
-        <div className="flex flex-wrap gap-6 max-w-[80vw] mx-auto xl:max-w-none">
-          {stats.map((stat, index) => {
-            return (
-              <div key={index} className="flex-1 flex gap-4 items-center justify-center xl:justify-start">
-                <CountUp end={stat.num} duration={5} delay={2} className="text-4xl xl:text-6xl font-extrabold" />
-                <p className={`${stat.text.length < 15 ? "max-w-[100px]" : "max-w-[150px]"} leading-snug text-white/80`}>
-                  {stat.text}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+    <section aria-label="En números" className="border-y border-line">
+      <dl className="container grid grid-cols-2 md:grid-cols-4">
+        {stats.map((stat, i) => (
+          <div
+            key={stat.label}
+            className={`flex flex-col-reverse gap-1 px-6 py-8 ${
+              i % 2 === 1 ? "border-l border-line" : "md:border-l md:border-line"
+            } ${i === 0 ? "!border-l-0 pl-0" : ""} ${i === 2 ? "pl-0 md:pl-6" : ""} ${i < 2 ? "border-b border-line md:border-b-0" : ""}`}
+          >
+            <dt className="text-sm text-subtle">{stat.label}</dt>
+            <dd className="font-display text-[36px] font-semibold leading-none tracking-[-0.02em] tabular-nums md:text-[44px]">
+              {/* El lector de pantalla recibe el valor final, no la animación. */}
+              <span className="sr-only">{stat.end.toLocaleString("es-AR")}+</span>
+              <span aria-hidden="true">
+                <CountUp
+                  end={stat.end}
+                  duration={reduce ? 0 : 2.5}
+                  separator="."
+                  suffix="+"
+                  enableScrollSpy
+                  scrollSpyOnce
+                  preserveValue
+                />
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 };

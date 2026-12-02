@@ -1,18 +1,21 @@
-import type { Config } from "tailwindcss"
+import type { Config } from "tailwindcss";
 
 const config = {
   darkMode: ["class"],
   content: [
-    './pages/**/*.{ts,tsx}',
-    './components/**/*.{ts,tsx}',
-    './app/**/*.{ts,tsx}',
-    './src/**/*.{ts,tsx}',
+    "./pages/**/*.{ts,tsx}",
+    "./components/**/*.{ts,tsx}",
+    "./app/**/*.{ts,tsx}",
+    "./src/**/*.{ts,tsx}",
   ],
   prefix: "",
   theme: {
     container: {
       center: true,
-      padding: "15px",
+      padding: "24px",
+      screens: {
+        xl: "1248px",
+      },
     },
     screens: {
       sm: "640px",
@@ -21,17 +24,33 @@ const config = {
       xl: "1200px",
     },
     fontFamily: {
-      primary: "var(--font-jetbrainsMono)",
+      sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+      display: ["var(--font-display)", "var(--font-inter)", "sans-serif"],
+      mono: ["var(--font-mono)", "ui-monospace", "monospace"],
     },
     extend: {
       colors: {
-        primary: "#1c1c22",
+        // Paleta del rediseño
+        primary: "#0A0B0D", // fondo
+        surface: "#121418",
+        card: "#0F1114",
+        chip: "#1A1D22",
+        line: {
+          DEFAULT: "#1C1F25",
+          strong: "#2A2E36",
+        },
+        ink: "#EDEEF0",
+        muted: "#B4B9C2",
+        subtle: "#9BA1AB",
         accent: {
-          DEFAULT: "#00ff99",
-          hover: "#00e187",
-        }
+          DEFAULT: "#3DDC97",
+          hover: "#2FC986",
+          ink: "#06120C",
+        },
       },
-
+      maxWidth: {
+        prose: "560px",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
@@ -49,6 +68,6 @@ const config = {
     },
   },
   plugins: [require("tailwindcss-animate")],
-} satisfies Config
+} satisfies Config;
 
-export default config
+export default config;

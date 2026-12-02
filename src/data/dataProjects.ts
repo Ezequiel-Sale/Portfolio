@@ -1,164 +1,218 @@
-export const projects = [
-  {
-      num: "01",
-      category: "Fullstack",
-      title: "Unidrop",
-      description: "Unidrop es una plataforma de dropshipping en producción que permite a emprendedores comercializar productos sin gestionar inventario ni logística propia.",
-      stack: [
-        {
-          name: "Next.js",
-        },
-        {
-          name: "Tailwind",
-        },
-        {
-          name: "Typescript",
-        },
-        {
-          name: "Nest.js",
-        },
-        {
-          name: "PostgreSQL",
-        },
-        {
-          name: "TypeORM",
-        },
-      ],
-      image: "/assets/work/thumb7.png",
-      live: "https://www.unidrop.com.ar/#hero",
-      github: "",
-    },
-    {
-      num: "02",
-      category: "Fullstack",
-      title: "Gestión y administración de un gimnasio",
-      description: "La aplicación está destinada a la administración de gimnasios, la app tiene tres tipos de roles los cuales pueden realizar distintas acciones. Los roles son: Admin, Profesor y usuario.Como Admin se pueden crear profesores, crear planes de subscripción, obtener los usuarios registrados, los pagos que realizaron, activar o desactivar usuarios y profesores, registrar pagos en efectivo, también cuenta con una sección en donde el admin puede acceder a su cámara para leer el código QR que se le genera al usuario para poder ingresar al establecimiento.Como profesor puede iniciar sesión con el email y contraseña que le brinda el admin cuando se registra, al ingresar el profesor observa su dashboard con los días y horarios que él trabaja junto con los alumnos inscriptos en los diferentes horarios y puede subirles rutinas personalizadas a cada alumno.Como Usuario puede registrarse con un formulario o con Google, luego pasa a otro formulario en donde indica peso, altura, nivel de actividad para que el profesor tenga en cuenta al momento de crear su rutina, luego puede elegir el profesor, los días y el horario. Al momento de continuar se le indica el plan, el monto y la información que cargo anteriormente junto con la forma de pago que sería en efectivo o por Mercado Pago. Si selecciona efectivo, luego tiene que contactar al administrador para que informe el pago y habilitar el usuario para poder ingresar. Si selecciona Marcado Pago continua el flujo desde la página de MP y al finalizar el pago de manera exitosa regresa al login para iniciar sesión. Una vez dentro del dashboard de usuario podrá ver sus datos personales, profesor elegido y horarios, podrá ver un historial de pagos realizados, podrá ver la rutina que el profesor le subió y descargarla y por último esta la sección en donde si el usuario esta activo podrá visualizar el código QR para poder acceder al establecimiento, en el caso de que su mensualidad haya caducado dicho código no se mostrara y la app le sugerirá al usuario que realice un nuevo pago para poder ingresar, en este nuevo formulario el usuario puede decidir mantener el mismo profesor y horarios o cambiar dichos datos.",
-      stack: [
-        {
-          name: "Next.js",
-        },
-        {
-          name: "Tailwind",
-        },
-        {
-          name: "Typescript",
-        },
-        {
-          name: "Nest.js",
-        },
-        {
-          name: "PostgreSQL",
-        },
-        {
-          name: "TypeORM",
-        },
-      ],
-      image: "/assets/work/thumb1.gif",
-      live: "https://pf-henry-front-rouge.vercel.app/",
-      github: "https://github.com/Ezequiel-Sale/PF-HENRY-FRONT",
-    },
-    {
-      num: "03",
-      category: "Fullstack",
-      title: "e-commerce",
-      description: "Proyecto realizado para la entrega de el módulo 4 del bootcamp de Henry. Se utilizó el stack de Next.js, Typescript y Tailwind en el frontend. En dicha aplicación se pueden observar los productos traidos de la base de datos, se puede ver el detalle del producto en otra vista que es dinámica. Posee también un formulario de inicio de sesión y uno de registro, al iniciar sesión se desbloquea el boton para agregar productos al carrito, el usuario también podrá ver sus datos y las compras realizadas en su perfil. Volviendo al carrito se pueden ver los productos agregados y no se pueden repetir dichos productos, en esta vista se pueden eliminar los productos y se suma el total de todos los productos agregados",
-      stack: [
-        {
-          name: "Next.js",
-        },
-        {
-          name: "Tailwind",
-        },
-        {
-          name: "Typescript",
-        },
-      ],
-      image: "/assets/work/thumb2.gif",
-      live: "https://e-commerce-eight-omega.vercel.app/",
-      github: "https://github.com/Ezequiel-Sale/E-commerce",
-    },
-    {
-      num: "04",
-      category: "Fullstack",
-      title: "Movies App",
-      description: "Aplicación desarrollada en el modulo 2 del bootcamp de Henry. Esta app en su inicio trae las peliculas que estan en la base de datos de MongoDB, tiene tres secciones más en donde la sección de Historia del cine muestra unos articulos con información sobre la historia del cine, luego en la sección de webs recomendadas se pueden visualizar algunas webs que han sido recomendadas por los usuarios, luego en la sección de Formulario se pueden crear peliculas que se guardaran en la base de datos y se visualizaran en el incio con su respectiva card",
-      stack: [
-        {
-          name: "Html 5",
-        },
-        {
-          name: "Css 3",
-        },
-        {
-          name: "Javascript",
-        },
-        {
-          name: "Express.js",
-        },
-        {
-          name: "MongoDB",
-        },
-        {
-          name: "Moogose",
-        },
-      ],
-      image: "/assets/work/thumb3.gif",
-      live: "https://main--sage-parfait-bb3b90.netlify.app/",
-      github: "https://github.com/Ezequiel-Sale/moviesApp-Front",
-    },
-    {
-      num: "05",
-      category: "Frontend",
-      title: "Tetris",
-      description: "Aplicación creada con Javascript y CSS3 recreando el famoso juego Tetris",
-      stack: [
-        {
-          name: "Javascript",
-        },
-        {
-          name: "Css 3",
-        },
-      ],
-      image: "/assets/work/thumb5.gif",
-      live: "https://tetris-ezequielsale.netlify.app/",
-      github: "https://github.com/Ezequiel-Sale/Tetris",
-    },
-    {
-      num: "06",
-      category: "Frontend",
-      title: "Police vs Taxi",
-      description: "Aplicación creada con HTML 5 y CSS puro",
-      stack: [
-        {
-          name: "Html 5",
-        },
-        {
-          name: "Css 3",
-        },
-      ],
-      image: "/assets/work/thumb4.gif",
-      live: "https://main--tiny-florentine-66d1a5.netlify.app/",
-      github: "https://github.com/Ezequiel-Sale/police-vs-taxi",
-    },
-    {
-      num: "07",
-      category: "Frontend",
-      title: "Switch",
-      description: "Aplicación creada con React three fiber y Tailwind CSS, utilizando modelos 3D de la consola Nintendo Switch para mostrar la pokedex de Pokémon de forma interactiva.",
-      stack: [
-        {
-          name: "Javascript",
-        },
-        {
-          name: "Tailwind CSS",
-        },
-        {
-          name: "React Three Fiber",
-        },
-      ],
-      image: "/assets/work/thumb6.png",
-      live: "https://whimsical-cajeta-6750b9.netlify.app/",
-      github: "https://github.com/Ezequiel-Sale/Switch-PokeAPI",
-    },
+export interface ProjectLink {
+  label: string;
+  href: string;
+}
 
-  ];
+export interface Project {
+  slug: string;
+  title: string;
+  category: "Full Stack" | "Front-end";
+  context: string; // empresa o formación
+  period?: string;
+  summary: string; // una línea de valor para las tarjetas
+  description: string; // párrafo para la página de detalle
+  highlights: string[];
+  stack: string[];
+  image: string;
+  imageAlt: string;
+  gallery?: { src: string; alt: string }[];
+  links: ProjectLink[];
+  status?: string;
+  metrics?: { value: string; label: string }[];
+  featured?: boolean; // tarjeta grande en la Home
+  home?: boolean; // aparece en la grilla de la Home
+}
+
+export const projects: Project[] = [
+  {
+    slug: "unidrop",
+    title: "Unidrop",
+    category: "Full Stack",
+    context: "Unistore",
+    period: "2025–2026",
+    status: "En producción",
+    summary:
+      "Plataforma de dropshipping para emprendedores: venden sin gestionar inventario ni logística. Desarrollé el flujo integral de órdenes, pagos con TaloPay, sincronización automática de stock y precios, y las integraciones con Mercado Libre y Tienda Nube.",
+    description:
+      "Unidrop es una plataforma de dropshipping en producción que permite a emprendedores comercializar productos sin gestionar inventario ni logística propia. Como Full Stack Developer en Unistore participé en el desarrollo y mantenimiento de la plataforma, trabajando con Scrum, Pull Requests y revisión de código en un equipo remoto.",
+    highlights: [
+      "Flujo integral de órdenes: recepción desde marketplaces, validación de stock en depósito, órdenes de venta, pagos, facturación y envíos.",
+      "Integración de TaloPay para pagos de órdenes y suscripciones, con webhooks y validación de pagos acreditados.",
+      "Sincronización automática de stock y precios con Mercado Libre y Tienda Nube mediante Cron Jobs.",
+      "Vinculación de aplicaciones de Mercado Libre y Tienda Nube: tokens, importación de productos y asociación por SKU.",
+      "Backoffice logístico y sistema de devoluciones de Mercado Libre por webhooks.",
+      "Módulos de usuarios, productos, suscripciones, autenticación JWT y panel administrativo.",
+    ],
+    metrics: [
+      { value: "5.000+", label: "usuarios" },
+      { value: "4.000+", label: "tiendas en Tienda Nube" },
+      { value: "2.500+", label: "cuentas de Mercado Libre" },
+    ],
+    stack: ["NestJS", "Next.js", "TypeScript", "Prisma", "PostgreSQL", "WebSockets", "AWS EC2"],
+    image: "/assets/work/thumb7.png",
+    imageAlt: "Captura de Unidrop",
+    links: [{ label: "Visitar sitio", href: "https://www.unidrop.com.ar/" }],
+    featured: true,
+  },
+  {
+    slug: "gestion-gimnasios",
+    title: "Gestión de gimnasios",
+    category: "Full Stack",
+    context: "Henry · proyecto final grupal",
+    period: "Jul 2024",
+    summary:
+      "Plataforma con roles de admin, profesor y alumno: planes, pagos con Mercado Pago, rutinas personalizadas y acceso por código QR.",
+    description:
+      "Aplicación para administrar gimnasios con tres roles. El administrador gestiona profesores, planes, usuarios y pagos, y valida el ingreso leyendo el código QR de cada alumno. Los profesores ven sus horarios y alumnos y les cargan rutinas personalizadas. Los alumnos se registran (también con Google), eligen profesor y horario, pagan en efectivo o con Mercado Pago y acceden con su QR mientras su plan esté activo.",
+    highlights: [
+      "Panel administrativo: usuarios, profesores, pagos, filtros y control de acceso por QR.",
+      "Panel de profesores con alumnos, horarios y rutinas personalizadas.",
+      "Autenticación con Google e integración de pagos con Mercado Pago.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind", "NestJS", "PostgreSQL", "TypeORM"],
+    image: "/assets/work/thumb1.gif",
+    imageAlt: "Captura de la app de gestión de gimnasios",
+    links: [
+      { label: "Demo", href: "https://pf-henry-front-rouge.vercel.app/" },
+      { label: "Código", href: "https://github.com/Ezequiel-Sale/PF-HENRY-FRONT" },
+    ],
+    home: true,
+  },
+  {
+    slug: "ecommerce-vortex",
+    title: "E-commerce Full Stack",
+    category: "Full Stack",
+    context: "Vortex · experiencia académica",
+    period: "Dic 2024 – Feb 2025",
+    status: "Demo próximamente",
+    summary:
+      "Panel administrativo con proveedores, descuentos y reportes de ventas; checkout con Mercado Pago, seguimiento de envíos y chat en tiempo real con WebSockets.",
+    description:
+      "E-commerce completo desarrollado en Vortex junto al curso avanzado de NestJS. Incluye tienda con catálogo, filtros por categoría y marca, carrito y checkout, y un panel administrativo con métricas, reportes descargables, proveedores, compras, descuentos y entregas.",
+    highlights: [
+      "Panel administrativo: usuarios, productos, proveedores, descuentos y reportes de ventas.",
+      "Carrito, checkout e integración con Mercado Pago.",
+      "Seguimiento de envíos y chat en tiempo real con WebSockets.",
+      "Autenticación con Google y correo, recuperación de contraseña y perfiles.",
+      "Automatizaciones con Cron Jobs, generación de PDFs y notificaciones por correo.",
+    ],
+    stack: ["NestJS", "Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "WebSockets"],
+    image: "/assets/work/vortex-tienda.webp",
+    imageAlt: "Captura de la tienda del e-commerce de Vortex",
+    gallery: [
+      { src: "/assets/work/vortex-tienda.webp", alt: "Tienda con catálogo y categorías" },
+      { src: "/assets/work/vortex-dashboard.png", alt: "Dashboard administrativo con métricas y reportes" },
+    ],
+    links: [
+      { label: "Frontend", href: "https://github.com/Ezequiel-Sale/Front-e-commerce-Vortex" },
+      { label: "Backend", href: "https://github.com/Ezequiel-Sale/Proyecto-final-vortex" },
+    ],
+    home: true,
+  },
+  {
+    slug: "switch-pokedex",
+    title: "Switch 3D Pokédex",
+    category: "Front-end",
+    context: "Proyecto personal",
+
+    summary:
+      "Experiencia 3D interactiva: un modelo de consola que funciona como Pokédex sobre la PokeAPI.",
+    description:
+      "Aplicación creada con React Three Fiber y Tailwind CSS que usa modelos 3D de la consola Nintendo Switch para mostrar la Pokédex de forma interactiva, consumiendo la PokeAPI.",
+    highlights: [
+      "Escena 3D interactiva con React Three Fiber.",
+      "Consumo de la PokeAPI para listar y mostrar Pokémon.",
+    ],
+    stack: ["JavaScript", "React Three Fiber", "Tailwind"],
+    image: "/assets/work/thumb6.png",
+    imageAlt: "Captura de Switch 3D Pokédex",
+    links: [
+      { label: "Demo", href: "https://whimsical-cajeta-6750b9.netlify.app/" },
+      { label: "Código", href: "https://github.com/Ezequiel-Sale/Switch-PokeAPI" },
+    ],
+    home: true,
+  },
+  {
+    slug: "ecommerce-henry",
+    title: "E-commerce",
+    category: "Front-end",
+    context: "Henry · módulo 4",
+    period: "2024",
+    summary:
+      "Tienda con catálogo dinámico, detalle de producto, autenticación, carrito sin duplicados e historial de compras.",
+    description:
+      "Proyecto del módulo 4 del bootcamp de Henry. Muestra los productos de la base de datos con una vista de detalle dinámica, formularios de registro e inicio de sesión, carrito con total y sin productos repetidos, y un perfil con los datos y las compras del usuario.",
+    highlights: [
+      "Vista de detalle dinámica por producto.",
+      "Registro, inicio de sesión y carrito protegido.",
+      "Perfil con historial de compras.",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind"],
+    image: "/assets/work/thumb2.gif",
+    imageAlt: "Captura del e-commerce de Henry",
+    links: [
+      { label: "Demo", href: "https://e-commerce-eight-omega.vercel.app/" },
+      { label: "Código", href: "https://github.com/Ezequiel-Sale/E-commerce" },
+    ],
+  },
+  {
+    slug: "movies-app",
+    title: "Movies App",
+    category: "Full Stack",
+    context: "Henry · módulo 2",
+    period: "2024",
+    summary:
+      "Catálogo de películas con API propia en Express y MongoDB, formulario para cargar películas y secciones de contenido.",
+    description:
+      "Aplicación del módulo 2 del bootcamp de Henry. Lista las películas guardadas en MongoDB, incluye secciones sobre historia del cine y webs recomendadas, y un formulario para crear películas que se guardan en la base y aparecen en el inicio.",
+    highlights: [
+      "API REST con Express y Mongoose.",
+      "Formulario de alta de películas con validaciones.",
+    ],
+    stack: ["HTML", "CSS", "JavaScript", "Express", "MongoDB", "Mongoose"],
+    image: "/assets/work/thumb3.gif",
+    imageAlt: "Captura de Movies App",
+    links: [
+      { label: "Demo", href: "https://main--sage-parfait-bb3b90.netlify.app/" },
+      { label: "Código", href: "https://github.com/Ezequiel-Sale/moviesApp-Front" },
+    ],
+  },
+  {
+    slug: "tetris",
+    title: "Tetris",
+    category: "Front-end",
+    context: "Proyecto personal",
+
+    summary: "Juego de bloques con lógica propia en JavaScript y CSS puro.",
+    description:
+      "Juego de bloques que cae desarrollado con JavaScript y CSS3, con la lógica de piezas, rotación, líneas completas y puntaje programada desde cero.",
+    highlights: ["Lógica de juego en JavaScript sin librerías."],
+    stack: ["JavaScript", "CSS"],
+    image: "/assets/work/thumb5.gif",
+    imageAlt: "Captura del juego Tetris",
+    links: [
+      { label: "Demo", href: "https://tetris-ezequielsale.netlify.app/" },
+      { label: "Código", href: "https://github.com/Ezequiel-Sale/Tetris" },
+    ],
+  },
+  {
+    slug: "police-vs-taxi",
+    title: "Police vs Taxi",
+    category: "Front-end",
+    context: "Proyecto personal",
+
+    summary: "Animación hecha solo con HTML5 y CSS.",
+    description: "Animación creada con HTML5 y CSS puro, sin JavaScript.",
+    highlights: ["Animaciones con keyframes de CSS."],
+    stack: ["HTML", "CSS"],
+    image: "/assets/work/thumb4.gif",
+    imageAlt: "Captura de Police vs Taxi",
+    links: [
+      { label: "Demo", href: "https://main--tiny-florentine-66d1a5.netlify.app/" },
+      { label: "Código", href: "https://github.com/Ezequiel-Sale/police-vs-taxi" },
+    ],
+  },
+];
+
+export const featuredProject = projects.find((p) => p.featured)!;
+export const homeProjects = projects.filter((p) => p.home);
