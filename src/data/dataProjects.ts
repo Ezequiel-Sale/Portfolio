@@ -14,6 +14,12 @@ export const imageSizes: Record<string, [number, number]> = {
   "/assets/work/thumb7.png": [1892, 906],
   "/assets/work/vortex-dashboard.png": [1912, 902],
   "/assets/work/vortex-tienda.webp": [1901, 904],
+  "/assets/work/jarvis-tele.webp": [1180, 800],
+  "/assets/work/jarvis-portada.webp": [1180, 590],
+  "/assets/work/jarvis-inicio.webp": [1180, 926],
+  "/assets/work/jarvis-rutinas.webp": [1180, 926],
+  "/assets/work/jarvis-sistema.webp": [1180, 926],
+  "/assets/work/jarvis-ajustes.webp": [1180, 926],
 };
 
 export const sizeOf = (src: string): [number, number] => imageSizes[src] ?? [1600, 800];
@@ -21,7 +27,7 @@ export const sizeOf = (src: string): [number, number] => imageSizes[src] ?? [160
 export interface Project {
   slug: string;
   title: string;
-  category: "Full Stack" | "Front-end";
+  category: "Full Stack" | "Front-end" | "IA local";
   context: string; // empresa o formación
   period?: string;
   summary: string; // una línea de valor para las tarjetas
@@ -125,11 +131,42 @@ export const projects: Project[] = [
     home: true,
   },
   {
+    slug: "jarvis",
+    title: "J.A.R.V.I.S.",
+    category: "IA local",
+    context: "Proyecto personal",
+    period: "2026",
+    summary:
+      "Asistente de escritorio en español que funciona 100 % en local: entiende voz y texto, controla Windows, la tele y el navegador, y ejecuta rutinas. Whisper, Ollama y Piper, sin nube.",
+    description:
+      "Asistente personal para Windows que se maneja por voz («Hey Jarvis», F9) o por texto. La voz se transcribe con Whisper, las respuestas las genera un modelo de Ollama y la voz sintetizada la produce Piper: todo corre en la propia PC. Además de conversar con memoria, controla el equipo, la tele y el navegador, y automatiza tareas con rutinas, siempre pidiendo aprobación para las acciones de riesgo.",
+    highlights: [
+      "Voz local de punta a punta: palabra de activación, transcripción con Whisper, respuestas de un modelo de Ollama y voz con Piper. Nada sale a la nube.",
+      "Agente con herramientas: cada acción pasa por un registro con nivel de riesgo, confirmación, tiempo máximo, cancelación y verificación posterior.",
+      "Control del equipo: volumen y salida de audio, ventanas, monitores, pestañas de Brave, juegos, energía y ajustes de Windows, con «deshacé».",
+      "Rutinas y automatizaciones por horario o por evento (auriculares, juegos), recordatorios y comandos personalizados.",
+      "Integraciones: Google TV con control remoto completo, app Android por Tailscale, correo y calendario, y servidores MCP.",
+      "Visión de pantalla bajo demanda, gestos con la mano y reconocimiento de la voz del usuario.",
+      "Observabilidad con Prometheus y Grafana, y más de 1.500 tests automatizados con CI en GitHub Actions.",
+    ],
+    stack: ["Python", "Ollama", "Whisper", "Piper", "Tkinter", "SQLite", "Docker", "MCP"],
+    image: "/assets/work/jarvis-portada.webp",
+    imageAlt: "Panel de inicio de Jarvis",
+    gallery: [
+      { src: "/assets/work/jarvis-inicio.webp", alt: "Inicio: clima, salud del equipo, próximos avisos y estado de los servicios locales" },
+      { src: "/assets/work/jarvis-rutinas.webp", alt: "Rutinas y automatizaciones por hora, por evento o por frase, con permisos por riesgo" },
+      { src: "/assets/work/jarvis-tele.webp", alt: "Control remoto de Google TV integrado, también por voz" },
+      { src: "/assets/work/jarvis-sistema.webp", alt: "Ajustes de Windows al instante, red y salud de la PC" },
+      { src: "/assets/work/jarvis-ajustes.webp", alt: "Ajustes de voz: seis voces, palabra de activación y escucha continua" },
+    ],
+    links: [{ label: "Código", href: "https://github.com/Ezequiel-Sale/Jarvis-asistente-local" }],
+    home: true,
+  },
+  {
     slug: "switch-pokedex",
     title: "Switch 3D Pokédex",
     category: "Front-end",
     context: "Proyecto personal",
-
     summary:
       "Experiencia 3D interactiva: un modelo de consola que funciona como Pokédex sobre la PokeAPI.",
     description:
@@ -145,7 +182,6 @@ export const projects: Project[] = [
       { label: "Demo", href: "https://whimsical-cajeta-6750b9.netlify.app/" },
       { label: "Código", href: "https://github.com/Ezequiel-Sale/Switch-PokeAPI" },
     ],
-    home: true,
   },
   {
     slug: "ecommerce-henry",
